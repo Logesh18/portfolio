@@ -7,8 +7,8 @@ export function Footer() {
   const profile = portfolioRepository.getProfile();
 
   return (
-    <footer className="border-t border-border bg-card/50 mt-20">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-card/60 backdrop-blur-md mt-8 w-full pb-10 sm:pb-12">
+      <div className="w-full px-4 py-6 sm:py-8 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="space-y-3">
             <p className="text-base font-semibold tracking-tight text-foreground">
@@ -119,11 +119,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        <div className="mt-6 border-t border-border/60 pt-4 flex flex-col items-center justify-center text-center gap-1 text-xs text-muted-foreground max-w-2xl mx-auto">
           <p>
             © {new Date().getFullYear()} {profile.name}. Built with Next.js App Router, TypeScript & Local RAG AI.
           </p>
-          <p className="font-mono text-[11px]">
+          <p className="font-mono text-[11px] opacity-80">
             Model: Ollama Qwen3-class + Deterministic BM25 Grounding
           </p>
         </div>

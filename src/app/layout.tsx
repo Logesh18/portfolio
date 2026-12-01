@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { TemplateProvider } from "@/components/layout/template-provider";
+import { ModalProvider } from "@/components/modals/modal-context";
+import { GlobalModalManager } from "@/components/modals/global-modal-manager";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AssistantWidget } from "@/components/assistant/assistant-widget";
+import { InteractiveGuideHud } from "@/components/guide/interactive-guide-hud";
 import { getPortfolioSnapshot } from "@/features/portfolio/application/queries";
 import { getAppConfig } from "@/lib/config/env";
 
@@ -54,6 +58,14 @@ export const metadata: Metadata = {
     siteName: "Logesh T Portfolio",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/images/logesh.jpg",
+        width: 800,
+        height: 800,
+        alt: "Logesh T — Software Engineer L2",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -101,27 +113,53 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col font-sans">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('portfolio-theme');
+                  if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch (e) {
+                  document.documentElement.classList.add('dark');
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-          >
-            Skip to main content
-          </a>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <AssistantWidget faqs={faqs} />
+          <TemplateProvider>
+            <ModalProvider defaultProfile={profile}>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+              >
+                Skip to main content
+              </a>
+              <Navbar />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+              <AssistantWidget faqs={faqs} />
+              <InteractiveGuideHud />
+              <GlobalModalManager />
+            </ModalProvider>
+          </TemplateProvider>
         </ThemeProvider>
       </body>
     </html>

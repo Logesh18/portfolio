@@ -46,6 +46,8 @@ export interface ExperienceProjectSummary {
 export interface ExperienceItem {
   id: string;
   company: string;
+  companyUrl?: string;
+  companyDescription?: string;
   role: string;
   period: string;
   location: string;

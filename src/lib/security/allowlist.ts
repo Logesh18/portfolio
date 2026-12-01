@@ -10,6 +10,9 @@ export const APPROVED_EXTERNAL_URLS = new Set<string>([
   "https://coursera.org/share/c1f11a3c791e37d435f0390c5acbcb45",
   "https://ieeexplore.ieee.org/document/9740832",
   "https://ieeexplore.ieee.org/document/10113900",
+  "https://www.techcedence.com",
+  "https://iamneo.ai",
+  "https://www.iresponsivesolutions.com",
 ]);
 
 export function isApprovedUrl(href: string): boolean {

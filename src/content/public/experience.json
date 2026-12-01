@@ -2,6 +2,8 @@
   {
     "id": "techcedence",
     "company": "Techcedence Infosystems Pvt. Ltd.",
+    "companyUrl": "https://www.techcedence.com",
+    "companyDescription": "Global technology solutions and digital product engineering company headquartered in Coimbatore, Tamil Nadu, with operations in Eastvale, California, USA. Specializes in enterprise web & mobile application engineering, cloud infrastructure, IoT, data analytics, and specialized RFID/barcode asset management platforms (including TracAssets and Stock Take).",
     "role": "Software Engineer L2",
     "period": "22 Jan 2024 – Present",
     "location": "Tamil Nadu, India",
@@ -76,6 +78,8 @@
   {
     "id": "iresponsive",
     "company": "IResponsive Solutions",
+    "companyUrl": "https://www.iresponsivesolutions.com",
+    "companyDescription": "Global enterprise software and digital transformation partner headquartered in Alpharetta, Georgia, USA, with an offshore software engineering and product development center in Coimbatore, Tamil Nadu, and Asia-Pacific presence in Singapore. Specializes in custom enterprise software, AI integration, supply chain intelligence, cloud architecture, and educational systems.",
     "role": "Software Engineer",
     "period": "Oct 2023 – Nov 2023",
     "location": "Tamil Nadu, India",
@@ -95,6 +99,8 @@
   {
     "id": "iamneo",
     "company": "iamneo",
+    "companyUrl": "https://iamneo.ai",
+    "companyDescription": "AI-powered EdTech and SaaS enterprise headquartered in Coimbatore, Tamil Nadu, India (founded in 2016 as Examly and backed by NIIT). Develops automated learning, deep coding sandboxes, proctored examinations (including NeoExamShield), and recruitment assessment platforms used across major universities and enterprise recruitment drives worldwide.",
     "role": "Software Engineer",
     "period": "Jul 2021 – Oct 2023",
     "location": "Tamil Nadu, India",
@@ -132,6 +138,8 @@
   {
     "id": "freelance",
     "company": "Freelance & Independent Delivery",
+    "companyUrl": "https://github.com/Logesh18",
+    "companyDescription": "Independent software engineering engagements providing customized web development, database optimization, modern CMS integrations, and infrastructure maintenance for international community institutions and academic alumni associations.",
     "role": "Freelance Web Developer",
     "period": "Independent Engagements",
     "location": "Remote",

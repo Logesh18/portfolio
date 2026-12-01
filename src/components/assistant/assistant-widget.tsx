@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowUp,
   ArrowUpRight,
   Bot,
   MessageSquare,
@@ -49,6 +50,19 @@ export function AssistantWidget({ faqs }: AssistantWidgetProps) {
   const [input, setInput] = useState("");
   const [faqSearch, setFaqSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 350);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const [messages, setMessages] = useState<ChatTurn[]>([
     {
       id: "welcome",
@@ -194,6 +208,19 @@ export function AssistantWidget({ faqs }: AssistantWidgetProps) {
 
   return (
     <>
+      {/* Smooth Back to Top Button (Stacked above assistant with clearance) */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          title="Scroll back to top"
+          aria-label="Scroll back to top"
+          className="fixed bottom-16 right-5 z-40 flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-card/90 backdrop-blur-md text-foreground shadow-lg hover:border-blue-500 hover:scale-110 transition-all cursor-pointer animate-in fade-in zoom-in-75 duration-200"
+        >
+          <ArrowUp className="h-4 w-4 text-blue-500" />
+        </button>
+      )}
+
       {/* Floating Launcher */}
       <div className="fixed bottom-5 right-5 z-50">
         {!isOpen ? (
@@ -204,12 +231,12 @@ export function AssistantWidget({ faqs }: AssistantWidgetProps) {
               setTimeout(() => inputRef.current?.focus(), 80);
             }}
             aria-label="Open Logesh's AI portfolio assistant"
-            className="group flex items-center gap-2.5 rounded-full border border-blue-500/40 bg-card px-4 py-3 text-sm font-medium text-foreground shadow-lg shadow-black/20 hover:border-blue-500 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="group flex items-center gap-2 rounded-full border border-blue-500/40 bg-card/95 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-xl shadow-black/15 hover:border-blue-500 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white">
-              <Bot className="h-4 w-4" aria-hidden="true" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
+              <Bot className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="pr-1">Ask Logesh&apos;s AI</span>
+            <span className="pr-0.5">Ask AI</span>
           </button>
         ) : null}
       </div>

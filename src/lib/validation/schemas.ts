@@ -38,6 +38,8 @@ export const ProjectItemSchema = z.object({
 export const ExperienceItemSchema = z.object({
   id: z.string().min(1),
   company: z.string().min(1),
+  companyUrl: z.string().url().optional(),
+  companyDescription: z.string().optional(),
   role: z.string().min(1),
   period: z.string().min(1),
   location: z.string().min(1),

@@ -1,8 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getPortfolioSnapshot } from "@/features/portfolio/application/queries";
-import { SectionHeader } from "@/components/ui/section-header";
-import { ProjectsExplorer } from "@/components/projects/projects-explorer";
+import { DynamicProjectsView } from "@/components/views/dynamic-projects-view";
 
 export const metadata: Metadata = {
   title: "All Projects & Case Studies (13)",
@@ -13,15 +12,5 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const { allProjects } = getPortfolioSnapshot();
 
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
-      <SectionHeader
-        eyebrow="Complete Project Inventory // 13 Case Studies"
-        title="Enterprise, Healthcare, Mobile IoT, EdTech & Freelance Projects"
-        description="Every project below is documented with its verified overview, business problem, role scope, technology stack, key contributions, challenges, impact, and confidentiality-safe architecture notes."
-      />
-
-      <ProjectsExplorer projects={allProjects} />
-    </div>
-  );
+  return <DynamicProjectsView projects={allProjects} />;
 }
