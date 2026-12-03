@@ -58,7 +58,9 @@ export function DynamicAboutView({
     return <AboutSkeleton template={template} />;
   }
 
-  if (template === "bento") {
+  // Professional layouts (Nature, Showcase, Bento) share the polished card-based sub-pages;
+  // only "gamified" should ever fall through to the arcade-styled view at the end.
+  if (template === "bento" || template === "nature" || template === "showcase") {
     return (
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-8 space-y-16 animate-in fade-in duration-200">
         <section className="space-y-8">
@@ -67,14 +69,24 @@ export function DynamicAboutView({
             title={`${profile.name} — ${profile.role}`}
             description={profile.headline}
             rightSlot={
+              <div className="flex flex-wrap gap-2">
               <a
-                href="/documents/Logesh_T_Public_Profile_Summary.md"
-                download="Logesh_T_Public_Profile_Summary.md"
+                href="/documents/Logesh_T_Resume.pdf"
+                download="Logesh_T_Resume.pdf"
                 className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:border-blue-500/40 shadow-xs"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Download Public Profile</span>
+                <span>Resume (PDF)</span>
               </a>
+              <a
+                href="/documents/Logesh_T_CV.pdf"
+                download="Logesh_T_CV.pdf"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:border-blue-500/40 shadow-xs"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>CV (PDF)</span>
+              </a>
+              </div>
             }
           />
 

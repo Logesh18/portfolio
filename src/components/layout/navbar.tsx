@@ -33,41 +33,73 @@ const SHOWCASE_NAV_ITEMS = [
   { label: "Contact", targetId: "showcase-contact", fallbackHref: "/#showcase-contact" },
 ];
 
+const NATURE_NAV_ITEMS = [
+  { label: "Home", targetId: "nature-overview", fallbackHref: "/" },
+  { label: "Career", targetId: "nature-experience", fallbackHref: "/#nature-experience" },
+  { label: "Projects", targetId: "nature-projects", fallbackHref: "/#nature-projects" },
+  { label: "Skills", targetId: "nature-skills", fallbackHref: "/#nature-skills" },
+  { label: "Credentials", targetId: "nature-credentials", fallbackHref: "/#nature-credentials" },
+  { label: "Contact", targetId: "nature-contact", fallbackHref: "/#nature-contact" },
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const { template } = useTemplate();
+  const sectionNavItems =
+    template === "showcase" ? SHOWCASE_NAV_ITEMS : template === "nature" ? NATURE_NAV_ITEMS : null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("showcase-overview");
+  const [activeSection, setActiveSection] = useState<string>("");
+  // While a click-triggered smooth scroll runs, keep the clicked item highlighted.
+  const clickLockUntil = React.useRef(0);
 
-  // Track active section when showcase template is in single-page mode on "/"
+  // Track the section in view from the scroll position. This works even when the
+  // sections mount late (after the layout's loading skeleton), unlike a one-time observer.
   React.useEffect(() => {
-    if (pathname !== "/" || template !== "showcase" || typeof window === "undefined") {
+    if (pathname !== "/" || !sectionNavItems || typeof window === "undefined") {
       return;
     }
+    setActiveSection(sectionNavItems[0].targetId);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
-    );
+    let frame = 0;
+    const compute = () => {
+      frame = 0;
+      if (Date.now() < clickLockUntil.current) return;
+      const probe = 140; // just below the sticky navbar
+      let current = sectionNavItems[0].targetId;
+      for (const item of sectionNavItems) {
+        const el = document.getElementById(item.targetId);
+        if (el && el.getBoundingClientRect().top - probe <= 0) current = item.targetId;
+      }
+      // At the very bottom, the last (often short) section wins.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        const last = sectionNavItems[sectionNavItems.length - 1];
+        if (document.getElementById(last.targetId)) current = last.targetId;
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(compute);
+    };
 
-    SHOWCASE_NAV_ITEMS.forEach((item) => {
-      const el = document.getElementById(item.targetId);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [pathname, template]);
+    compute();
+    // Re-check shortly after mount, once the layout has replaced its skeleton.
+    const settle = window.setTimeout(compute, 700);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.clearTimeout(settle);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname, template, sectionNavItems]);
 
   const handleShowcaseNavClick = (e: React.MouseEvent, targetId: string) => {
     if (pathname === "/") {
       e.preventDefault();
+      setActiveSection(targetId);
+      clickLockUntil.current = Date.now() + 900;
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
@@ -115,8 +147,8 @@ export function Navbar() {
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-1"
         >
-          {template === "showcase"
-            ? SHOWCASE_NAV_ITEMS.map((item) => {
+          {sectionNavItems
+            ? sectionNavItems.map((item) => {
                 const isActive =
                   pathname === "/"
                     ? activeSection === item.targetId
@@ -212,8 +244,8 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="border-b border-border bg-card px-4 py-4 lg:hidden animate-in slide-in-from-top-2 duration-150">
           <nav className="flex flex-col space-y-1">
-            {template === "showcase"
-              ? SHOWCASE_NAV_ITEMS.map((item) => (
+            {sectionNavItems
+              ? sectionNavItems.map((item) => (
                   <Link
                     key={item.targetId}
                     href={item.fallbackHref}

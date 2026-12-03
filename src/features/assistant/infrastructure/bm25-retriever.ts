@@ -161,7 +161,7 @@ function buildKnowledgeCorpus(): KnowledgeChunk[] {
       content: `${group.category}: ${group.skills.join(", ")}. ${group.description}${
         group.positioningDisclaimer ? ` Note: ${group.positioningDisclaimer}` : ""
       }`,
-      href: group.isAiAssisted ? "/#ai-workflow" : "/#skills",
+      href: "/about",
       keywords: [
         group.id,
         group.category.toLowerCase(),
@@ -194,7 +194,7 @@ function buildKnowledgeCorpus(): KnowledgeChunk[] {
         )
         .join("; ")}.`,
     ].join(" "),
-    href: "/about#credentials",
+    href: "/about",
     keywords: [
       "education",
       "degree",

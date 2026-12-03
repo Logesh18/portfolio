@@ -1,5 +1,6 @@
 "use client";
 
+import { TypewriterText } from "@/components/ui/typewriter-text";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -243,7 +244,21 @@ export function TerminalView({
           </div>
 
           {/* Git Branch & IDE Status */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/documents/Logesh_T_Resume.pdf"
+              download="Logesh_T_Resume.pdf"
+              className="font-mono text-[10px] text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/40 hover:bg-amber-900/60"
+            >
+              ⬇ resume.pdf
+            </a>
+            <a
+              href="/documents/Logesh_T_CV.pdf"
+              download="Logesh_T_CV.pdf"
+              className="font-mono text-[10px] text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/40 hover:bg-amber-900/60"
+            >
+              ⬇ cv.pdf
+            </a>
             <span className="font-mono text-[10px] text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/30">
               git:(main)* • Node v22
             </span>
@@ -503,7 +518,7 @@ export function TerminalView({
               />
               <div className="min-w-0 text-[11px]">
                 <div className="font-bold text-slate-200 truncate">{profile.name}</div>
-                <div className="text-cyan-400 text-[10px] truncate">{profile.role}</div>
+                <div className="text-cyan-400 text-[10px] truncate"><span className="text-emerald-400">$ </span><TypewriterText cursorClassName="w-[6px] bg-cyan-400" /></div>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { TypewriterText } from "@/components/ui/typewriter-text";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -151,8 +152,8 @@ export function ExecutiveView({
                 <h1 className="text-xl font-extrabold text-foreground tracking-tight truncate">
                   {profile.name}
                 </h1>
-                <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate">
-                  {profile.role}
+                <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate min-h-[1rem]">
+                  <TypewriterText cursorClassName="w-[2px] bg-blue-500" />
                 </p>
                 <p className="text-[11px] text-muted-foreground truncate">
                   {profile.currentEmployer}
@@ -304,12 +305,20 @@ export function ExecutiveView({
                   <span>Bio Dossier</span>
                 </button>
                 <a
-                  href="/documents/Logesh_T_Public_Profile_Summary.md"
-                  download="Logesh_T_Public_Profile_Summary.md"
+                  href="/documents/Logesh_T_Resume.pdf"
+                  download="Logesh_T_Resume.pdf"
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Resume</span>
+                </a>
+                <a
+                  href="/documents/Logesh_T_CV.pdf"
+                  download="Logesh_T_CV.pdf"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>CV</span>
                 </a>
               </div>
             </div>

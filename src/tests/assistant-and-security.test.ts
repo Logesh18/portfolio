@@ -179,4 +179,37 @@ describe("AI Assistant Grounded RAG & Adversarial Security Suite", () => {
     expect(blocked.allowed).toBe(false);
     expect(blocked.remaining).toBe(0);
   });
+
+  it("answers technology questions from project stacks (data-driven)", async () => {
+    const res = await answerVisitorQuestion("Does he know Angular?", bm25Retriever, offlineMockProvider);
+    expect(res.answer).toContain("Angular");
+    expect(res.answer).toContain("TracAssets");
+  });
+
+  it("lists all 13 projects for a generic projects question", async () => {
+    const res = await answerVisitorQuestion("What projects has he built?", bm25Retriever, offlineMockProvider);
+    expect(res.answer).toContain("13 projects");
+    expect(res.answer).toContain("Ursamin");
+    expect(res.answer).toContain("London Tamil Sangam");
+  });
+
+  it("says plainly when a technology is not in the portfolio", async () => {
+    const res = await answerVisitorQuestion("Does he know Vue?", bm25Retriever, offlineMockProvider);
+    expect(res.answer.toLowerCase()).toContain("isn't mentioned");
+  });
+
+  it("answers education, languages and contact questions without exposing PII", async () => {
+    const edu = await answerVisitorQuestion("Where did he study?", bm25Retriever, offlineMockProvider);
+    expect(edu.answer).toContain("Kongu Engineering College");
+    const lang = await answerVisitorQuestion("What languages does he speak?", bm25Retriever, offlineMockProvider);
+    expect(lang.answer).toContain("Tamil");
+    const contact = await answerVisitorQuestion("How do I contact him?", bm25Retriever, offlineMockProvider);
+    expect(contact.answer).toContain("/contact");
+    expect(contact.answer).not.toMatch(/7305746782|@gmail\.com/);
+  });
+
+  it("answers domain questions with matching projects", async () => {
+    const res = await answerVisitorQuestion("Does he have healthcare experience?", bm25Retriever, offlineMockProvider);
+    expect(res.answer).toContain("Ursamin");
+  });
 });

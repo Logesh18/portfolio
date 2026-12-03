@@ -451,3 +451,48 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.45);
 }
+
+
+/* ===================== Nature template ===================== */
+@keyframes nature-cloud {
+  0% { transform: translateX(-30vw); }
+  100% { transform: translateX(110vw); }
+}
+@keyframes nature-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.animate-nature-cloud { animation: nature-cloud 70s linear infinite; }
+.animate-nature-cloud-slow { animation: nature-cloud 95s linear infinite; animation-delay: -40s; }
+.animate-nature-cloud-slower { animation: nature-cloud 120s linear infinite; animation-delay: -80s; }
+.animate-nature-twinkle { animation: nature-twinkle 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-nature-cloud, .animate-nature-cloud-slow, .animate-nature-cloud-slower, .animate-nature-twinkle { animation: none; }
+}
+
+
+/* ===================== Typing caret & space effects ===================== */
+@keyframes typing-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.animate-typing-caret { animation: typing-caret 1s step-end infinite; }
+
+@keyframes shooting-star {
+  0%   { opacity: 0; transform: rotate(-32deg) translateX(-120px); }
+  6%   { opacity: 1; }
+  22%  { opacity: 0; transform: rotate(-32deg) translateX(520px); }
+  100% { opacity: 0; transform: rotate(-32deg) translateX(520px); }
+}
+.animate-shooting-star { opacity: 0; animation: shooting-star 8s ease-out infinite; }
+
+@keyframes rocket-float {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50%      { transform: translate(-14px, -18px) rotate(4deg); }
+}
+.animate-rocket-float { animation: rocket-float 6s ease-in-out infinite; }
+
+@keyframes rocket-flame { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.animate-rocket-flame { animation: rocket-flame 0.35s ease-in-out infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-typing-caret, .animate-rocket-float, .animate-rocket-flame { animation: none; }
+  .animate-shooting-star { animation: none; display: none; }
+}

@@ -82,11 +82,18 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/documents/Logesh_T_Public_Profile_Summary.md"
+                  href="/documents/Logesh_T_Resume.pdf"
                   download
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Public Resume
+                  Resume (PDF)
+                </a>
+                <a
+                  href="/documents/Logesh_T_CV.pdf"
+                  download
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  CV (PDF)
                 </a>
               </li>
             </ul>

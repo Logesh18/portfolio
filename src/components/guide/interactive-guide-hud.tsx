@@ -314,6 +314,7 @@ export function InteractiveGuideHud() {
     const el =
       document.getElementById(targetAnchor) ||
       document.getElementById(`showcase-${secId}`) ||
+      document.getElementById(`nature-${secId}`) ||
       document.getElementById(`sec-${secId}`) ||
       document.getElementById(`bento-${secId}`) ||
       document.getElementById(`exec-${secId}`) ||
@@ -374,6 +375,7 @@ export function InteractiveGuideHud() {
       const candidates = [
         document.getElementById(s.anchor),
         document.getElementById(`showcase-${s.id}`),
+        document.getElementById(`nature-${s.id}`),
         document.getElementById(`sec-${s.id}`),
         document.getElementById(`bento-${s.id}`),
         document.getElementById(`exec-${s.id}`),

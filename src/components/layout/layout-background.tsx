@@ -2,6 +2,8 @@
 
 import React from "react";
 import { useTemplate } from "./template-provider";
+import { NatureBackground } from "./nature-background";
+import { SpaceFx } from "@/components/ui/space-fx";
 
 export function LayoutBackground() {
   const { template } = useTemplate();
@@ -14,8 +16,11 @@ export function LayoutBackground() {
       {/* =====================================================================
           0. SHOWCASE TIMELINE BACKGROUND (Professional Colorful Chromatic Aurora)
          ===================================================================== */}
+      {template === "nature" && <NatureBackground />}
+
       {template === "showcase" && (
         <div className="absolute inset-0 animate-in fade-in duration-500 overflow-hidden">
+          <div className="hidden dark:block"><SpaceFx showPlanet={false} /></div>
           {/* Top-Left: Radiant Emerald & Electric Cyan Aurora */}
           <div className="absolute -top-36 -left-36 h-[500px] w-[500px] sm:h-[700px] sm:w-[700px] rounded-full bg-gradient-to-br from-emerald-400/30 via-teal-400/25 to-cyan-400/20 dark:from-emerald-500/22 dark:via-teal-500/18 dark:to-cyan-500/15 blur-[130px] animate-pulse-slow" />
 
@@ -68,6 +73,7 @@ export function LayoutBackground() {
          ===================================================================== */}
       {template === "bento" && (
         <div className="absolute inset-0 animate-in fade-in duration-500">
+          <div className="hidden dark:block"><SpaceFx showRocket={false} /></div>
           {/* Luminous Ambient Mesh Gradient Aurora Blobs */}
           <div className="absolute -top-32 -left-32 h-[450px] w-[450px] sm:h-[650px] sm:w-[650px] rounded-full bg-blue-500/22 dark:bg-blue-600/20 blur-[130px] animate-pulse-slow" />
           <div className="absolute top-1/4 -right-32 h-[450px] w-[450px] sm:h-[700px] sm:w-[700px] rounded-full bg-indigo-500/18 dark:bg-indigo-500/18 blur-[140px] animate-float-drift" />
@@ -161,6 +167,7 @@ export function LayoutBackground() {
          ===================================================================== */}
       {template === "cyber" && (
         <div className="absolute inset-0 animate-in fade-in duration-500">
+          <SpaceFx showRocket={false} planetClassName="left-auto right-[6%] top-[60%]" />
           {/* Cyber Neon Bloom Nodes */}
           <div className="absolute -top-28 -left-28 h-[450px] w-[450px] sm:h-[600px] sm:w-[600px] rounded-full bg-cyan-500/20 dark:bg-cyan-500/22 blur-[130px]" />
           <div className="absolute bottom-10 -right-28 h-[500px] w-[500px] sm:h-[650px] sm:w-[650px] rounded-full bg-emerald-500/18 dark:bg-emerald-500/18 blur-[140px]" />
@@ -219,6 +226,7 @@ export function LayoutBackground() {
          ===================================================================== */}
       {template === "gamified" && (
         <div className="absolute inset-0 animate-in fade-in duration-500 overflow-hidden">
+          <SpaceFx />
           {/* Legendary S-Rank Gold Aura (Top) + Mythic Purple Quest Nebula (Bottom) */}
           <div className="absolute -top-32 left-1/4 h-[450px] w-[450px] sm:h-[650px] sm:w-[650px] rounded-full bg-amber-400/25 dark:bg-amber-500/24 blur-[130px] animate-pulse-slow" />
           <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] sm:h-[700px] sm:w-[700px] rounded-full bg-purple-500/22 dark:bg-purple-600/22 blur-[140px] animate-float-drift" />

@@ -41,7 +41,7 @@ export function useViewMountTransition(template: PortfolioTemplate) {
    1. HOME SCREEN SKELETONS (/ route)
    ========================================================================= */
 export function PortfolioSkeleton({ template }: SkeletonProps) {
-  if (template === "showcase") return <HomeShowcaseSkeleton />;
+  if (template === "showcase" || template === "nature") return <HomeShowcaseSkeleton />;
   if (template === "minimal") return <HomeExecutiveSkeleton />;
   if (template === "cyber") return <HomeCyberSkeleton />;
   if (template === "gamified") return <HomeGamifiedSkeleton />;

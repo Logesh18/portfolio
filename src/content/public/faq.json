@@ -80,7 +80,7 @@
     "answer": "Logesh holds two verified certifications: (1) IBM Certification on Docker Essentials (Credly) and (2) Google UX Design Foundations Certificate (Coursera). He also co-authored two IEEE Xplore conference papers with his Kongu Engineering College CSE research team: (1) 'Prediction of Best Optimizer for Facial Expression Detection using Convolutional Neural Network' (2022 IEEE ICCCI, Document #9740832, co-authored with K. Kousalya, R. S. Mohana, E. K. Jithendiran, and R. C. Kanishk) and (2) 'Group Emotion Detection using Convolutional Neural Network' (2022 IEEE OTCON, Document #10113900, co-authored with K. Kousalya, R. S. Mohana, B. Krishna Kumar, E. K. Jithendiran, R. C. Kanishk, E. Ranjith Kumar, and B. A. Sahithya).",
     "category": "Credentials",
     "relatedLinks": [
-      { "label": "Credentials & Publications", "href": "/about#credentials" }
+      { "label": "Credentials & Publications", "href": "/about" }
     ],
     "keywords": ["certification", "certifications", "publication", "publications", "ieee", "docker", "ibm", "google ux", "coursera", "credly", "education", "cgpa", "facial expression", "group emotion", "cnn", "teammates", "co-authors"]
   },
@@ -90,7 +90,7 @@
     "answer": "Logesh uses Google Antigravity, OpenAI Codex, and ChatGPT for AI-assisted software development—including vibe coding, rapid UI/API prototyping, code generation, and debugging. These tools are part of his software engineering workflow and are not claimed as separate commercial AI/ML model-training employment.",
     "category": "AI Workflow",
     "relatedLinks": [
-      { "label": "Technical Skills & AI Workflow", "href": "/#ai-workflow" }
+      { "label": "Technical Skills & AI Workflow", "href": "/about" }
     ],
     "keywords": ["ai", "tools", "antigravity", "codex", "chatgpt", "vibe coding", "prototyping", "llm"]
   }

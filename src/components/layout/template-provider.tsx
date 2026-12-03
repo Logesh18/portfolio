@@ -1,9 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { LayoutBackground } from "./layout-background";
 
-export type PortfolioTemplate = "showcase" | "bento" | "minimal" | "cyber" | "gamified";
+export type PortfolioTemplate = "nature" | "showcase" | "bento" | "minimal" | "cyber" | "gamified";
 
 interface TemplateOption {
   id: PortfolioTemplate;
@@ -13,6 +14,12 @@ interface TemplateOption {
 }
 
 export const TEMPLATE_OPTIONS: TemplateOption[] = [
+  {
+    id: "nature",
+    name: "Nature Professional",
+    tagline: "Clean, colourful landscape theme: career at a glance, light & dark",
+    badge: "🌿 Recommended",
+  },
   {
     id: "showcase",
     name: "Showcase Timeline",
@@ -54,28 +61,40 @@ interface TemplateContextType {
 const TemplateContext = createContext<TemplateContextType | undefined>(undefined);
 
 export function TemplateProvider({ children }: { children: React.ReactNode }) {
-  const [template, setTemplateState] = useState<PortfolioTemplate>("showcase");
+  const [template, setTemplateState] = useState<PortfolioTemplate>("nature");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     const saved = localStorage.getItem("logesh-portfolio-template") as PortfolioTemplate;
-    if (saved && (saved === "showcase" || saved === "bento" || saved === "minimal" || saved === "cyber" || saved === "gamified")) {
+    if (saved && (saved === "nature" || saved === "showcase" || saved === "bento" || saved === "minimal" || saved === "cyber" || saved === "gamified")) {
       setTemplateState(saved);
     }
   }, []);
+
+  const router = useRouter();
+  const pathname = usePathname();
 
   const setTemplate = (newTemplate: PortfolioTemplate) => {
     setTemplateState(newTemplate);
     if (typeof window !== "undefined") {
       localStorage.setItem("logesh-portfolio-template", newTemplate);
+      // Every layout switch starts from the home / overview page, at the top.
+      if (pathname !== "/") {
+        router.push("/");
+      } else {
+        window.history.replaceState(null, "", "/");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
     }
   };
 
   return (
     <TemplateContext.Provider value={{ template, setTemplate, options: TEMPLATE_OPTIONS }}>
-      <div data-portfolio-template={mounted ? template : "showcase"} className="relative w-full min-h-screen">
-        <LayoutBackground />
+      <div data-portfolio-template={mounted ? template : "nature"} className="relative w-full min-h-screen">
+        {/* Render the scenery only once the saved layout is known, so returning
+            visitors never see a flash of the default layout's background. */}
+        {mounted && <LayoutBackground />}
         <div className="relative z-10 w-full flex flex-col min-h-screen">
           {children}
         </div>

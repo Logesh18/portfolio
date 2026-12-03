@@ -52,7 +52,7 @@ export interface ModelProvider {
 export interface AssistantResponse {
   answer: string;
   citations: CitationLink[];
-  mode: "ollama" | "deterministic-rag" | "policy-refusal";
+  mode: "llm" | "deterministic-rag" | "policy-refusal";
   model: string;
   retrievedFactsCount: number;
 }

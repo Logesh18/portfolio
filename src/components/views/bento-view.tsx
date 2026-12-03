@@ -1,5 +1,6 @@
 "use client";
 
+import { TypewriterText } from "@/components/ui/typewriter-text";
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -148,6 +149,10 @@ export function BentoView({
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
                 {profile.name}
               </h1>
+              <p className="min-h-[1.75rem] text-lg sm:text-xl font-bold text-foreground">
+                <span className="text-muted-foreground">I&apos;m a </span>
+                <TypewriterText className="text-blue-600 dark:text-blue-400" cursorClassName="bg-blue-500" />
+              </p>
               <p className="text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed">
                 {profile.headline}
               </p>
@@ -190,12 +195,20 @@ export function BentoView({
               <span>Bio Dossier</span>
             </button>
             <a
-              href="/documents/Logesh_T_Public_Profile_Summary.md"
-              download="Logesh_T_Public_Profile_Summary.md"
+              href="/documents/Logesh_T_Resume.pdf"
+              download="Logesh_T_Resume.pdf"
               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all ml-auto"
             >
               <Download className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Resume</span>
+            </a>
+            <a
+              href="/documents/Logesh_T_CV.pdf"
+              download="Logesh_T_CV.pdf"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">CV</span>
             </a>
           </div>
         </div>

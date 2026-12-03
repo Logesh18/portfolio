@@ -35,7 +35,7 @@ interface ChatTurn {
   role: "user" | "assistant";
   content: string;
   citations?: CitationLink[];
-  mode?: "ollama" | "deterministic-rag" | "policy-refusal";
+  mode?: "llm" | "deterministic-rag" | "policy-refusal";
   error?: boolean;
   originalQuestion?: string;
 }

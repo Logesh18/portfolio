@@ -7,6 +7,7 @@ import { BentoView } from "./bento-view";
 import { ExecutiveView } from "./executive-view";
 import { TerminalView } from "./terminal-view";
 import { GamifiedView } from "./gamified-view";
+import { NatureView } from "./nature-view";
 import { PortfolioSkeleton, useViewMountTransition } from "@/components/ui/portfolio-skeleton";
 import type {
   ProfileData,
@@ -40,6 +41,7 @@ export function DynamicPortfolioView(props: DynamicPortfolioViewProps) {
 
   return (
     <div className="w-full animate-in fade-in duration-300">
+      {template === "nature" && <NatureView {...props} />}
       {template === "showcase" && <ShowcaseView {...props} />}
       {template === "bento" && <BentoView {...props} />}
       {template === "minimal" && <ExecutiveView {...props} />}

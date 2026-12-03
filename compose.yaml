@@ -10,6 +10,11 @@ services:
     environment:
       NODE_ENV: production
       OLLAMA_BASE_URL: http://ollama:11434
+      # Cloud AI provider: values come from the host shell or a git-ignored .env file, never hard-coded here.
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-gemini-2.5-flash}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:1.7b}
       OLLAMA_TIMEOUT_MS: ${OLLAMA_TIMEOUT_MS:-12000}
       RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-20}

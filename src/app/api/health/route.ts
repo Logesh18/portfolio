@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { ollamaProvider } from "@/features/assistant/infrastructure/ollama-provider";
+import { activeModelProvider } from "@/features/assistant/infrastructure/model-provider-factory";
 import { bm25Retriever } from "@/features/assistant/infrastructure/bm25-retriever";
 
 export async function GET() {
-  const modelStatus = await ollamaProvider.checkHealth();
+  const modelStatus = await activeModelProvider.checkHealth();
   const indexedChunks = bm25Retriever.getAllChunks().length;
 
   return NextResponse.json(

@@ -175,12 +175,20 @@ export function ProfileDetailModal({
               </button>
             )}
             <a
-              href="/documents/Logesh_T_Public_Profile_Summary.md"
-              download="Logesh_T_Public_Profile_Summary.md"
+              href="/documents/Logesh_T_Resume.pdf"
+              download="Logesh_T_Resume.pdf"
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>Download MD Dossier</span>
+              <span>Resume (PDF)</span>
+            </a>
+            <a
+              href="/documents/Logesh_T_CV.pdf"
+              download="Logesh_T_CV.pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>CV (PDF)</span>
             </a>
           </div>
 

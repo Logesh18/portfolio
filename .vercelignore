@@ -1,0 +1,12 @@
+# Never upload local secrets or private/working files to Vercel
+.env
+.env.*
+!.env.example
+private/
+screenshots/
+playwright-report/
+test-results/
+coverage/
+*.log
+deploy-output.txt
+deploy-vercel.cmd

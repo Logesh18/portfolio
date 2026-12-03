@@ -15,14 +15,9 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem("portfolio-theme") as Theme | null;
-      if (saved === "light" || saved === "dark") return saved;
-      return document.documentElement.classList.contains("dark") ? "dark" : "light";
-    }
-    return "dark";
-  });
+  // Start from the server default so SSR and first client render match;
+  // the effect below then applies the saved preference.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio-theme") as Theme | null;

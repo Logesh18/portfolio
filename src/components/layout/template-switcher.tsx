@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { LayoutGrid, SlidersHorizontal, Sparkles, Terminal, Check, Gamepad2 } from "lucide-react";
+import { Leaf, LayoutGrid, SlidersHorizontal, Sparkles, Terminal, Check, Gamepad2 } from "lucide-react";
 import { useTemplate, TEMPLATE_OPTIONS, type PortfolioTemplate } from "./template-provider";
 import { cn } from "@/lib/utils/cn";
 
@@ -16,6 +16,8 @@ export function TemplateSwitcher({ variant = "pill", className = "" }: TemplateS
 
   const getIcon = (id: PortfolioTemplate) => {
     switch (id) {
+      case "nature":
+        return <Leaf className="h-3.5 w-3.5 text-emerald-500" />;
       case "showcase":
         return <Sparkles className="h-3.5 w-3.5 text-amber-500" />;
       case "bento":
@@ -40,8 +42,8 @@ export function TemplateSwitcher({ variant = "pill", className = "" }: TemplateS
           aria-expanded={dropdownOpen}
         >
           <span className="text-blue-600 dark:text-blue-400">{getIcon(template)}</span>
-          <span className="hidden sm:inline font-mono text-[11px] capitalize">
-            Layout: {template}
+          <span className="hidden sm:inline font-mono text-[11px] ">
+            Layout: {TEMPLATE_OPTIONS.find((o) => o.id === template)?.name ?? template}
           </span>
           <span className="text-[10px] text-muted-foreground">▼</span>
         </button>

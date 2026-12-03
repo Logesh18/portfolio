@@ -1,5 +1,6 @@
 "use client";
 
+import { TypewriterText } from "@/components/ui/typewriter-text";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -39,6 +40,7 @@ import { Badge } from "@/components/ui/badge";
 import { TechPill } from "@/components/ui/tech-icon";
 import { usePortfolioModal } from "@/components/modals/modal-context";
 import { copyToClipboard } from "@/lib/utils/clipboard";
+import { CareerTimeline } from "@/components/experience/career-timeline";
 import type {
   ProfileData,
   ExperienceItem,
@@ -77,7 +79,6 @@ export function ShowcaseView({
   const [selectedDomain, setSelectedDomain] = useState<string>("All");
 
   // Interactive timeline active era selection
-  const [activeEra, setActiveEra] = useState<string>("all");
 
   // Active skills category tab
   const [activeSkillCategory, setActiveSkillCategory] = useState<string>("all");
@@ -125,16 +126,6 @@ export function ShowcaseView({
     });
   }, [allProjects, selectedDomain, projectSearch]);
 
-  // Filtered experiences if activeEra is selected
-  const filteredExperiences = useMemo(() => {
-    if (activeEra === "all") return experiences;
-    return experiences.filter((e) => {
-      if (activeEra === "l2") return e.role.includes("L2");
-      if (activeEra === "fullstack") return e.role.includes("Full Stack");
-      if (activeEra === "freelance") return e.company.includes("Freelance");
-      return true;
-    });
-  }, [experiences, activeEra]);
 
   // Distinct skill categories
   const skillCategories = useMemo(() => {
@@ -200,7 +191,11 @@ export function ShowcaseView({
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-foreground">
                   {profile.name}
                 </h1>
-                <p className="text-base sm:text-lg font-medium text-slate-700 dark:text-muted-foreground mt-1.5 max-w-2xl leading-relaxed">
+                <p className="mt-1.5 min-h-[2rem] text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100">
+                  <span className="text-slate-500 dark:text-slate-400">I&apos;m a </span>
+                  <TypewriterText className="bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 dark:from-blue-300 dark:via-violet-300 dark:to-fuchsia-300 bg-clip-text text-transparent" cursorClassName="bg-violet-500" />
+                </p>
+                <p className="text-base sm:text-lg font-medium text-slate-700 dark:text-muted-foreground mt-1 max-w-2xl leading-relaxed">
                   {profile.headline}
                 </p>
               </div>
@@ -230,12 +225,20 @@ export function ShowcaseView({
           {/* Right Column: Instant CTAs & Hiring Shortcuts */}
           <div className="flex flex-col gap-3 w-full sm:w-auto lg:min-w-[260px] shrink-0">
             <a
-              href="/documents/Logesh_T_Public_Profile_Summary.md"
-              download="Logesh_T_Public_Profile_Summary.md"
+              href="/documents/Logesh_T_Resume.pdf"
+              download="Logesh_T_Resume.pdf"
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-700 hover:to-indigo-700 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/30 transition-all hover:scale-102"
             >
               <Download className="h-4 w-4" />
-              <span>Download Official Resume</span>
+              <span>Download Resume (PDF)</span>
+            </a>
+            <a
+              href="/documents/Logesh_T_CV.pdf"
+              download="Logesh_T_CV.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-700 hover:to-indigo-700 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/30 transition-all hover:scale-102"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download CV (PDF)</span>
             </a>
 
             <button
@@ -260,244 +263,13 @@ export function ShowcaseView({
       </section>
 
       {/* =====================================================================
-          2. INTERACTIVE CAREER JOURNEY TIMELINE (#showcase-experience)
+          2. CAREER TIMELINE (#showcase-experience)
          ===================================================================== */}
-      <section id="showcase-experience" className="scroll-mt-24 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/70 pb-4">
-          <div className="space-y-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" />
-              <span>Chronological Career Journey // Verified Progression</span>
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-              Commercial Experience & Milestone History
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl">
-              Every role below includes commercial company verification, active tenure, verified deliverables, and the flagship systems built during that era.
-            </p>
-          </div>
-
-          {/* Era Filter Selector */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-muted/60 border border-border/70 p-1 rounded-2xl text-xs font-mono">
-            <button
-              type="button"
-              onClick={() => setActiveEra("all")}
-              className={`px-3 py-1.5 rounded-xl transition-all ${
-                activeEra === "all"
-                  ? "bg-card text-foreground font-bold shadow-xs border border-border/80"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              All Eras
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveEra("l2")}
-              className={`px-3 py-1.5 rounded-xl transition-all ${
-                activeEra === "l2"
-                  ? "bg-card text-foreground font-bold shadow-xs border border-border/80"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              2024–Present (L2)
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveEra("fullstack")}
-              className={`px-3 py-1.5 rounded-xl transition-all ${
-                activeEra === "fullstack"
-                  ? "bg-card text-foreground font-bold shadow-xs border border-border/80"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              2023–2024 (Full Stack)
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveEra("freelance")}
-              className={`px-3 py-1.5 rounded-xl transition-all ${
-                activeEra === "freelance"
-                  ? "bg-card text-foreground font-bold shadow-xs border border-border/80"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Freelance & Early
-            </button>
-          </div>
-        </div>
-
-        {/* Timeline Stream */}
-        <div className="relative pl-8 sm:pl-12 space-y-12 ml-4 sm:ml-6">
-          {/* Continuous Glowing Timeline Spine */}
-          <div className="absolute left-[3px] top-6 bottom-6 w-1 bg-gradient-to-b from-blue-500 via-indigo-500 to-emerald-400 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.35)]" />
-
-          {filteredExperiences.map((exp, idx) => {
-            // Find projects related to this role
-            const roleProjects = allProjects.filter(
-              (p) =>
-                p.employer.toLowerCase().includes(exp.company.toLowerCase()) ||
-                exp.projects.some(
-                  (ep) =>
-                    ep.projectSlug.toLowerCase() === p.slug.toLowerCase() ||
-                    p.title.toLowerCase().includes(ep.name.toLowerCase())
-                )
-            );
-
-            return (
-              <div
-                key={exp.id}
-                className="relative overflow-hidden rounded-3xl border border-slate-200/90 dark:border-border/80 bg-white/95 dark:bg-card/90 backdrop-blur-xl p-6 sm:p-8 space-y-6 shadow-md shadow-blue-500/5 hover:shadow-xl hover:border-blue-500/40 transition-all group"
-              >
-                {/* Top Colored Accent Gradient Bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400" />
-
-                {/* Glowing Timeline Milestone Node Badge */}
-                <div className="absolute -left-[45px] sm:-left-[53px] top-7 h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-blue-600 border-2 border-white dark:border-slate-900 shadow-lg shadow-blue-500/35 flex items-center justify-center text-white z-10 transition-transform group-hover:scale-110">
-                  <Building2 className="h-4 w-4 sm:h-5 sm:w-5" />
-                </div>
-
-                {/* Role Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-4">
-                  <div className="flex items-start gap-3">
-                    <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-transparent border border-blue-500/30 flex items-center justify-center font-bold text-blue-700 dark:text-blue-300 font-mono text-sm shrink-0 shadow-xs">
-                      {exp.company.slice(0, 2).toUpperCase()}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {exp.company}
-                        </h3>
-                        {exp.companyUrl && (
-                          <a
-                            href={exp.companyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-border/70 bg-slate-100/80 dark:bg-muted/40 px-2 py-0.5 text-[11px] font-mono text-slate-700 dark:text-muted-foreground hover:text-blue-600 hover:border-blue-500/40 transition-colors"
-                            title="Visit company website"
-                          >
-                            <span>Visit Site</span>
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
-                      <p className="text-sm font-semibold text-slate-600 dark:text-muted-foreground mt-0.5">
-                        <span className="text-blue-700 dark:text-blue-300 font-bold">{exp.role}</span> • <span className="font-mono text-xs">{exp.location}</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Badge variant="accent" className="font-mono text-xs py-1 px-3 bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 font-bold">
-                      {exp.period}
-                    </Badge>
-                    <button
-                      type="button"
-                      onClick={() => modalContext.openExperienceModal(exp)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-border bg-white dark:bg-background px-3 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-muted transition-colors shadow-xs"
-                      title="Open full experience popup"
-                    >
-                      <span>Role Details</span>
-                      <Maximize2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Verified Company Description Box */}
-                {exp.companyDescription && (
-                  <div className="rounded-2xl border border-blue-500/25 bg-blue-50/70 dark:bg-blue-500/5 p-4 text-xs text-slate-800 dark:text-slate-200 leading-relaxed space-y-1.5 shadow-xs">
-                    <span className="font-mono text-[10px] uppercase font-bold text-blue-700 dark:text-blue-400 block">
-                      Organization Background & Focus
-                    </span>
-                    <p>{exp.companyDescription}</p>
-                  </div>
-                )}
-
-                {/* Engineering Responsibilities & Deliverables */}
-                <div className="space-y-3">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-muted-foreground font-bold flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Key Engineering Deliverables & Verified Outcomes</span>
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    {exp.projects.flatMap((p) => p.highlights).map((highlight, rIdx) => (
-                      <div
-                        key={rIdx}
-                        className="flex items-start gap-2.5 rounded-xl border border-slate-200/90 dark:border-border/70 bg-slate-50/90 dark:bg-muted/20 p-3 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"
-                      >
-                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
-                        <span>{highlight}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Technologies Utilized in this Role */}
-                <div className="space-y-2 pt-1">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-muted-foreground font-bold">
-                    Core Technologies Mastered
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {Array.from(new Set(exp.projects.flatMap((p) => p.stack))).map((tech) => (
-                      <TechPill key={tech} name={tech} variant="compact" />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Embedded Flagship Projects Delivered in this Era */}
-                {roleProjects.length > 0 && (
-                  <div className="space-y-3 border-t border-border/70 pt-4">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs uppercase tracking-wider text-blue-700 dark:text-blue-400 font-bold flex items-center gap-1.5">
-                        <Layers className="h-3.5 w-3.5" />
-                        <span>Flagship Systems Built During This Tenure ({roleProjects.length})</span>
-                      </span>
-                      <span className="text-[11px] text-slate-600 dark:text-muted-foreground font-mono">
-                        Click card for instant popup case study
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {roleProjects.map((p) => (
-                        <div
-                          key={p.slug}
-                          onClick={() => modalContext.openProjectModal(p)}
-                          className="rounded-2xl border border-slate-200/90 dark:border-border/80 bg-slate-50/80 dark:bg-background/80 hover:bg-white dark:hover:bg-card p-4 space-y-2.5 cursor-pointer transition-all hover:border-blue-500/50 hover:shadow-md group/card"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-md font-bold uppercase">
-                              {p.domain}
-                            </span>
-                            <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold flex items-center gap-1 group-hover/card:underline">
-                              <span>Quick View</span>
-                              <Maximize2 className="h-3 w-3" />
-                            </span>
-                          </div>
-                          <h5 className="text-sm font-bold text-slate-900 dark:text-foreground group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors">
-                            {p.title}
-                          </h5>
-                          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
-                            {p.summary}
-                          </p>
-                          <div className="flex flex-wrap gap-1 pt-1">
-                            {p.stack.slice(0, 3).map((st) => (
-                              <span
-                                key={st}
-                                className="font-mono text-[9px] bg-slate-200/70 dark:bg-muted/60 border border-slate-300/70 dark:border-border/60 px-1.5 py-0.5 rounded text-slate-700 dark:text-muted-foreground font-medium"
-                              >
-                                {st}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <CareerTimeline
+        experiences={experiences}
+        allProjects={allProjects}
+        experienceYears={profile.experienceYears}
+      />
 
       {/* =====================================================================
           3. COMPLETE 13-PROJECT INVENTORY & QUICK VIEW POPUPS (#showcase-projects)
@@ -855,12 +627,20 @@ export function ShowcaseView({
           </div>
 
           <a
-            href="/documents/Logesh_T_Public_Profile_Summary.md"
-            download="Logesh_T_Public_Profile_Summary.md"
+            href="/documents/Logesh_T_Resume.pdf"
+            download="Logesh_T_Resume.pdf"
             className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 text-xs font-bold shadow-md shadow-blue-500/30 transition-all hover:scale-102 shrink-0"
           >
             <Download className="h-4 w-4" />
             <span>Download Resume</span>
+          </a>
+          <a
+            href="/documents/Logesh_T_CV.pdf"
+            download="Logesh_T_CV.pdf"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 text-xs font-bold shadow-md shadow-blue-500/30 transition-all hover:scale-102 shrink-0"
+          >
+            <Download className="h-4 w-4" />
+            <span>Download CV</span>
           </a>
         </div>
 

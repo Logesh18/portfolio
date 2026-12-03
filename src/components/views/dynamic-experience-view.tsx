@@ -41,7 +41,9 @@ export function DynamicExperienceView({ experiences }: DynamicExperienceViewProp
     return <ExperienceSkeleton template={template} />;
   }
 
-  if (template === "bento") {
+  // Professional layouts (Nature, Showcase, Bento) share the polished card-based sub-pages;
+  // only "gamified" should ever fall through to the arcade-styled view at the end.
+  if (template === "bento" || template === "nature" || template === "showcase") {
     return (
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-8 space-y-12 animate-in fade-in duration-200">
         <SectionHeader

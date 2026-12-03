@@ -123,12 +123,20 @@ export function HeroSection({ profile }: HeroSectionProps) {
               </button>
 
               <a
-                href="/documents/Logesh_T_Public_Profile_Summary.md"
-                download="Logesh_T_Public_Profile_Summary.md"
+                href="/documents/Logesh_T_Resume.pdf"
+                download="Logesh_T_Resume.pdf"
                 className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{profile.heroActions.downloadResume}</span>
+              </a>
+              <a
+                href="/documents/Logesh_T_CV.pdf"
+                download="Logesh_T_CV.pdf"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download CV (PDF)</span>
               </a>
             </div>
           </div>

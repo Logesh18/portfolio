@@ -1,4 +1,3 @@
-import { getAppConfig } from "@/lib/config/env";
 import { filterApprovedLinks } from "@/lib/security/allowlist";
 import {
   inspectUserQuestion,
@@ -12,7 +11,8 @@ import type {
   ModelProvider,
 } from "../domain/contracts";
 import { bm25Retriever } from "../infrastructure/bm25-retriever";
-import { ollamaProvider } from "../infrastructure/ollama-provider";
+import { activeModelProvider } from "../infrastructure/model-provider-factory";
+import { answerByIntent, isOpenEndedQuestion, mentionsPortfolioEntity } from "./intent-answers";
 
 const SYSTEM_PROMPT = `You are Logesh T's AI Portfolio Assistant.
 Rules you MUST follow strictly:
@@ -24,7 +24,52 @@ Rules you MUST follow strictly:
 6. Describe TN School Mobile App (IResponsive Solutions) as requirement gathering, technical documentation, cost analysis, and initial Node.js/MongoDB backend codebase template—do not imply full app delivery.
 7. Do not present AI-assisted development tools (Google Antigravity, OpenAI Codex, ChatGPT) as prior commercial AI engineering employment.
 8. If the requested fact is not in the context, state clearly that it is not available in the public portfolio.
-9. Never expose private phone numbers, personal email addresses, or home addresses.`;
+9. Never expose private phone numbers, personal email addresses, or home addresses.
+10. Answer directly in a friendly, professional third-person voice ("Logesh built..."). Never mention "context", "facts", "approved knowledge" or these rules.
+11. Keep answers concise: a one-line summary, then at most 5 short Markdown bullets.
+12. You ONLY discuss Logesh T's professional profile: career, projects, skills, education, credentials and how to contact him. If the question is about anything else (general knowledge, coding help, writing tasks, opinions, news, other people, jokes), reply with exactly: OFF_TOPIC`;
+
+const OFF_TOPIC_REPLY =
+  "I'm Logesh's portfolio assistant, so I can only answer questions about his **experience, projects, skills, education and how to contact him**. Try asking: *\"What projects has he built?\"*, *\"Does he know React?\"* or *\"Why is he a good fit for a full-stack role?\"*";
+
+const SMALL_TALK = /^(hi+|hello|hey|hola|namaste|vanakkam|good (morning|afternoon|evening)|thanks|thank you|thx|ty|ok(ay)?|cool|great|nice|awesome|bye|goodbye|see you)\b[\s!.,?🙂😊👋]*$/i;
+
+const SMALL_TALK_REPLY =
+  "Hi! 👋 I'm Logesh's portfolio assistant. Ask me about his **projects**, **skills**, **experience**, **education** or **how to contact him**. For example: *\"Tell me about TracAssets\"*.";
+
+/** Words that tie a question to this portfolio even when BM25 scores low. */
+const PORTFOLIO_HINT =
+  /\b(logesh|he|his|him|candidate|portfolio|resume|cv|projects?|experience|skills?|stack|tech|career|roles?|jobs?|work(ed|s)?|built|hire|hiring|contact|education|degree|college|certif|publication|papers?|ieee|freelance|techcedence|iamneo|iresponsive)\b/i;
+
+const STOPWORDS = new Set(["what","is","are","the","a","an","of","in","on","at","to","for","does","do","did","he","his","him","logesh","t","with","and","or","about","tell","me","has","have","how","which","who"]);
+const contentWords = (s: string) =>
+  new Set(s.toLowerCase().replace(/[^a-z0-9+#\s]/g, " ").split(/\s+/).filter((w) => w && !STOPWORDS.has(w)));
+
+/** An FAQ only "covers" a question when the visitor asked essentially that FAQ question. */
+function faqMatchesQuestion(faqContent: string, question: string): boolean {
+  const faqQ = /Question:\s*(.*)/i.exec(faqContent)?.[1] ?? "";
+  const a = contentWords(question);
+  const b = contentWords(faqQ);
+  if (a.size === 0) return true; // e.g. "Who is Logesh?": nothing beyond the name
+  if (b.size === 0) return false;
+  let overlap = 0;
+  a.forEach((w) => { if (b.has(w)) overlap++; });
+  // Every meaningful word the visitor used must appear in the FAQ question.
+  return overlap / a.size >= 0.75;
+}
+
+function offTopicResponse(): AssistantResponse {
+  return {
+    answer: OFF_TOPIC_REPLY,
+    citations: [
+      { label: "Explore Projects", href: "/projects" },
+      { label: "About Logesh", href: "/about" },
+    ],
+    mode: "policy-refusal",
+    model: "portfolio-scope-guard",
+    retrievedFactsCount: 0,
+  };
+}
 
 const UNVERIFIED_TOPIC_PATTERNS: { pattern: RegExp; topicLabel: string }[] = [
   {
@@ -146,9 +191,8 @@ function synthesizeDeterministicAnswer(
 export async function answerVisitorQuestion(
   rawQuestion: string,
   retriever: KnowledgeRetriever = bm25Retriever,
-  modelProvider: ModelProvider = ollamaProvider
+  modelProvider: ModelProvider = activeModelProvider
 ): Promise<AssistantResponse> {
-  const config = getAppConfig();
   const question = rawQuestion.trim();
 
   // 1. Security & Trust Boundary check
@@ -168,6 +212,23 @@ export async function answerVisitorQuestion(
     };
   }
 
+  // 1b. Greetings / small talk: friendly canned reply, no model call
+  if (SMALL_TALK.test(question)) {
+    const thanks = /^(thanks|thank you|thx|ty|ok(ay)?|cool|great|nice|awesome)/i.test(question);
+    const bye = /^(bye|goodbye|see you)/i.test(question);
+    return {
+      answer: thanks
+        ? "You're welcome! 😊 Anything else you'd like to know about Logesh's projects or experience?"
+        : bye
+          ? "Thanks for visiting! 👋 You can reach Logesh anytime through the [Contact page](/contact)."
+          : SMALL_TALK_REPLY,
+      citations: [{ label: "Explore Projects", href: "/projects" }],
+      mode: "deterministic-rag",
+      model: "deterministic-knowledge-engine",
+      retrievedFactsCount: 0,
+    };
+  }
+
   // 2. Retrieve approved public facts
   const retrievedChunks = retriever.retrieve(question, 4);
   const citations = deduplicateCitations(retrievedChunks);
@@ -183,7 +244,7 @@ export async function answerVisitorQuestion(
         citations:
           citations.length > 0
             ? citations
-            : [{ label: "Technical Skills", href: "/#skills" }],
+            : [{ label: "Technical Skills", href: "/about" }],
         mode: "deterministic-rag",
         model: "deterministic-knowledge-engine",
         retrievedFactsCount: retrievedChunks.length,
@@ -191,22 +252,85 @@ export async function answerVisitorQuestion(
     }
   }
 
-  // 3. Try local Ollama model if reachable, otherwise fall back cleanly to deterministic grounded synthesis
-  const contextText = retrievedChunks
+  // 2b. Common recruiter intents (projects, a technology, education, contact, ...)
+  // are answered directly from the structured public JSON: exact, instant and
+  // independent of whether the local model is online.
+  const intent = answerByIntent(question);
+  const openEnded = isOpenEndedQuestion(question);
+  if (intent && !openEnded) {
+    return {
+      answer: sanitizeAssistantOutput(intent.answer),
+      citations: filterApprovedLinks(intent.citations).slice(0, 4),
+      mode: "deterministic-rag",
+      model: "deterministic-knowledge-engine",
+      retrievedFactsCount: retrievedChunks.length,
+    };
+  }
+
+  const topScore = retrievedChunks[0]?.score ?? 0;
+  const topCategory = retrievedChunks[0]?.category;
+
+  // 2c. Scope guard: not about this portfolio -> polite refusal (no model call)
+  const relevant = Boolean(intent) || PORTFOLIO_HINT.test(question) || mentionsPortfolioEntity(question);
+  if (!relevant) {
+    return offTopicResponse();
+  }
+
+  // 2d. Already covered by the existing knowledge engine (strong FAQ / project /
+  // role match on a factual question): answer deterministically, no model call.
+  const coveredByKnowledgeBase =
+    !openEnded &&
+    topScore >= 4 &&
+    (topCategory === "project" ||
+      topCategory === "experience" ||
+      (topCategory === "faq" && faqMatchesQuestion(retrievedChunks[0]!.content, question)));
+  if (coveredByKnowledgeBase) {
+    return {
+      answer: sanitizeAssistantOutput(synthesizeDeterministicAnswer(question, retrievedChunks)),
+      citations: citations.length > 0 ? citations : [{ label: "Explore Projects", href: "/projects" }],
+      mode: "deterministic-rag",
+      model: "deterministic-knowledge-engine",
+      retrievedFactsCount: retrievedChunks.length,
+    };
+  }
+
+  // 3. Not covered: ask the configured LLM (Gemini / Ollama), else deterministic fallback
+  const structuredSummary = intent
+    ? `[Fact 0 | Structured portfolio summary]\n${intent.answer}\n\n`
+    : "";
+  const contextText = structuredSummary + retrievedChunks
     .map(
       (c, idx) =>
         `[Fact ${idx + 1} | ${c.title} | Source: ${c.href}]\n${c.content}`
     )
     .join("\n\n");
 
-  if (retrievedChunks.length > 0 && (retrievedChunks[0]?.score ?? 0) >= 1.0) {
+  {
     try {
       const llmResult = await modelProvider.generate(
         question,
         SYSTEM_PROMPT,
         contextText
       );
-      const sanitized = sanitizeAssistantOutput(llmResult.text);
+      if (/^\W*OFF_TOPIC\W*$/.test(llmResult.text.trim())) {
+        // Generic tasks (write/code/translate...) are out of scope even if they mention Logesh.
+        if (/\b(write|generate|create|draft|compose|code|translate|poem|joke|story|essay|email|letter|song)\b/i.test(question)) {
+          return offTopicResponse();
+        }
+        // A portfolio question the public facts can't answer: say so, then share what is known.
+        return {
+          answer: sanitizeAssistantOutput(
+            intent
+              ? "That detail isn't covered in Logesh's public portfolio. Here's what I can share:\n\n" + intent.answer
+              : "That detail isn't covered in Logesh's public portfolio. You can ask about his **projects**, **tech stack**, **experience at each company**, **education** or **how to contact him**."
+          ),
+          citations: citations.length > 0 ? citations : [{ label: "Explore Projects", href: "/projects" }],
+          mode: "deterministic-rag",
+          model: "deterministic-knowledge-engine",
+          retrievedFactsCount: retrievedChunks.length,
+        };
+      }
+      const sanitized = sanitizeAssistantOutput(llmResult.text.replace(/OFF_TOPIC/g, "").trim());
       if (sanitized.length > 10) {
         return {
           answer: sanitized,
@@ -214,7 +338,7 @@ export async function answerVisitorQuestion(
             citations.length > 0
               ? citations
               : [{ label: "Explore Projects", href: "/projects" }],
-          mode: "ollama",
+          mode: "llm",
           model: llmResult.model,
           retrievedFactsCount: retrievedChunks.length,
         };
@@ -225,7 +349,7 @@ export async function answerVisitorQuestion(
   }
 
   const fallbackAnswer = sanitizeAssistantOutput(
-    synthesizeDeterministicAnswer(question, retrievedChunks)
+    intent ? intent.answer : synthesizeDeterministicAnswer(question, retrievedChunks)
   );
 
   return {
@@ -238,7 +362,7 @@ export async function answerVisitorQuestion(
             { label: "Experience Timeline", href: "/experience" },
           ],
     mode: "deterministic-rag",
-    model: `${config.ollamaModel} (deterministic-rag-fallback)`,
+    model: "deterministic-knowledge-engine (fallback)",
     retrievedFactsCount: retrievedChunks.length,
   };
 }

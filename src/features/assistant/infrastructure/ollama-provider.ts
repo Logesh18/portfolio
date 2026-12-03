@@ -22,6 +22,8 @@ export class OllamaModelProvider implements ModelProvider {
       body: JSON.stringify({
         model: config.ollamaModel,
         stream: false,
+        // Qwen3 is a reasoning model: disable "thinking" so the token budget goes to the answer.
+        think: false,
         options: {
           temperature: 0.15,
           num_predict: 380,
