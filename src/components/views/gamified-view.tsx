@@ -426,7 +426,7 @@ export function GamifiedView({
         <motion.div
           initial={reduceMotion ? false : { y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="sticky top-[72px] z-30 mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-amber-300/70 bg-white/90 px-4 py-3 font-mono text-xs text-slate-700 shadow-lg shadow-amber-500/10 backdrop-blur dark:border-amber-500/30 dark:bg-slate-950/90 dark:text-amber-100 dark:shadow-black/40"
+          className="relative sm:sticky sm:top-[72px] z-30 mb-6 sm:mb-8 flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:gap-y-3 rounded-2xl border border-amber-300/70 bg-white/90 px-3 py-2.5 sm:px-4 sm:py-3 font-mono text-xs text-slate-700 shadow-lg shadow-amber-500/10 backdrop-blur dark:border-amber-500/30 dark:bg-slate-950/90 dark:text-amber-100 dark:shadow-black/40"
         >
           {/* Player */}
           <div className="flex items-center gap-2.5">

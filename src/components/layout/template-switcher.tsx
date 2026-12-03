@@ -6,11 +6,13 @@ import { useTemplate, TEMPLATE_OPTIONS, type PortfolioTemplate } from "./templat
 import { cn } from "@/lib/utils/cn";
 
 interface TemplateSwitcherProps {
-  variant?: "pill" | "navbar" | "dropdown";
+  variant?: "pill" | "navbar" | "dropdown" | "grid";
   className?: string;
+  /** Called after a layout is picked (e.g. to close the mobile drawer). */
+  onSelected?: () => void;
 }
 
-export function TemplateSwitcher({ variant = "pill", className = "" }: TemplateSwitcherProps) {
+export function TemplateSwitcher({ variant = "pill", className = "", onSelected }: TemplateSwitcherProps) {
   const { template, setTemplate } = useTemplate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -42,8 +44,9 @@ export function TemplateSwitcher({ variant = "pill", className = "" }: TemplateS
           aria-expanded={dropdownOpen}
         >
           <span className="text-blue-600 dark:text-blue-400">{getIcon(template)}</span>
-          <span className="hidden sm:inline font-mono text-[11px] ">
-            Layout: {TEMPLATE_OPTIONS.find((o) => o.id === template)?.name ?? template}
+          <span className="hidden sm:inline whitespace-nowrap font-mono text-[11px]">
+            <span className="hidden 2xl:inline text-muted-foreground">Layout: </span>
+            {TEMPLATE_OPTIONS.find((o) => o.id === template)?.name ?? template}
           </span>
           <span className="text-[10px] text-muted-foreground">▼</span>
         </button>
@@ -87,6 +90,37 @@ export function TemplateSwitcher({ variant = "pill", className = "" }: TemplateS
             </div>
           </>
         )}
+      </div>
+    );
+  }
+
+  // Grid variant (mobile / tablet drawer): every layout visible at once, no sideways scrolling
+  if (variant === "grid") {
+    return (
+      <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2", className)}>
+        {TEMPLATE_OPTIONS.map((opt) => {
+          const isActive = template === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => {
+                setTemplate(opt.id);
+                onSelected?.();
+              }}
+              aria-pressed={isActive}
+              className={cn(
+                "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all",
+                isActive
+                  ? "border-blue-500 bg-blue-600 text-white shadow-sm dark:bg-blue-500"
+                  : "border-border bg-background/60 text-foreground hover:border-blue-500/50 hover:bg-muted/60"
+              )}
+            >
+              <span className={isActive ? "text-white" : ""}>{getIcon(opt.id)}</span>
+              <span className="leading-tight">{opt.name}</span>
+            </button>
+          );
+        })}
       </div>
     );
   }

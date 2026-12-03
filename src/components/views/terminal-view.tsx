@@ -235,8 +235,8 @@ export function TerminalView({
               <span className="h-3 w-3 rounded-full bg-emerald-500 inline-block shadow-xs" />
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-300">
-              <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+            <div className="hidden sm:flex min-w-0 items-center gap-2 text-xs text-slate-300">
+              <Terminal className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
               <span className="font-semibold truncate">
                 logesh@workstation: ~/portfolio/src/{renderActiveFileName()}
               </span>
@@ -546,7 +546,8 @@ export function TerminalView({
                   className="inline-flex items-center gap-1.5 rounded-md bg-cyan-600 px-3 py-1 text-xs font-bold text-white shadow-xs hover:bg-cyan-500 transition-colors"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>Run / Popup Modal</span>
+                  <span className="hidden sm:inline">Run / Popup Modal</span>
+                  <span className="sm:hidden">Run</span>
                 </button>
 
                 {activeFile.kind === "project" && (
@@ -554,7 +555,8 @@ export function TerminalView({
                     href={`/projects/${activeFile.data.slug}`}
                     className="inline-flex items-center gap-1 rounded-md border border-[#30363d] bg-[#21262d] px-2.5 py-1 text-xs text-slate-300 hover:text-white hover:bg-[#30363d] transition-colors"
                   >
-                    <span>Full Route</span>
+                    <span className="hidden sm:inline">Full Route</span>
+                    <span className="sm:hidden">Open</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 )}

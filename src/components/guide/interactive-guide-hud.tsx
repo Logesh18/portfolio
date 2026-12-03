@@ -599,7 +599,7 @@ export function InteractiveGuideHud() {
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 hover:bg-muted/70 transition-colors"
           >
             <Compass className="h-3.5 w-3.5 text-blue-500 group-hover:rotate-45 transition-transform" />
-            <span>Guide</span>
+            <span className="hidden sm:inline">Guide</span>
             <span className="rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 px-1.5 py-0.5 text-[10px] font-bold">
               {progressPercent}%
             </span>

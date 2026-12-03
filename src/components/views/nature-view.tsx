@@ -165,20 +165,20 @@ export function NatureView({
     <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-16 pb-24 pt-8 sm:pt-12 space-y-20 sm:space-y-28 text-slate-800 dark:text-slate-200">
       {/* ================= HERO ================= */}
       <section id="nature-overview" className="scroll-mt-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr]">
+        <div className="grid items-center gap-8 md:gap-10 md:grid-cols-[1.4fr_1fr] lg:grid-cols-[1.35fr_1fr]">
           <motion.div {...reveal} className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-white/70 dark:bg-slate-900/60 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 backdrop-blur">
               <Sprout className="h-3.5 w-3.5" />
               {profile.role.split("|")[0].trim()} · {profile.currentEmployer}
             </span>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-4xl sm:text-5xl md:text-[2.6rem] lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Hi, I&apos;m{" "}
               <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 dark:from-emerald-300 dark:via-teal-300 dark:to-sky-300 bg-clip-text text-transparent">
                 {profile.name}
               </span>
             </h1>
-            <p className="min-h-[2.5rem] text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">
+            <p className="min-h-[2.5rem] text-xl sm:text-3xl md:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-100">
               <span className="text-slate-500 dark:text-slate-400">I&apos;m a </span>
               <TypewriterText
                 className="text-emerald-600 dark:text-emerald-300"
@@ -231,7 +231,7 @@ export function NatureView({
 
           <motion.div
             {...(reduceMotion ? {} : { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.8, delay: 0.15 } })}
-            className="relative mx-auto w-full max-w-sm"
+            className="relative mx-auto w-full max-w-[18rem] sm:max-w-xs lg:max-w-sm"
           >
             <div className="animate-float-subtle">
             <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-emerald-300/60 via-sky-300/50 to-amber-200/60 dark:from-emerald-500/25 dark:via-sky-500/20 dark:to-violet-500/25 blur-2xl" />

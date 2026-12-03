@@ -152,7 +152,7 @@ export function ExecutiveView({
                 <h1 className="text-xl font-extrabold text-foreground tracking-tight truncate">
                   {profile.name}
                 </h1>
-                <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate min-h-[1rem]">
+                <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 min-h-[1rem] break-words">
                   <TypewriterText cursorClassName="w-[2px] bg-blue-500" />
                 </p>
                 <p className="text-[11px] text-muted-foreground truncate">

@@ -74,7 +74,7 @@ export function CareerTimeline({ experiences, allProjects, experienceYears }: Ca
         </p>
       </div>
 
-      <div ref={containerRef} className="relative mx-auto max-w-6xl">
+      <div ref={containerRef} className="relative mx-auto max-w-6xl overflow-x-clip">
         {/* Spine: track + scroll-driven fill */}
         <div className="absolute top-0 bottom-0 left-5 w-1 -translate-x-1/2 rounded-full bg-border/70 lg:left-1/2" />
         <motion.div

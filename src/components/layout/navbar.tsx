@@ -111,6 +111,22 @@ export function Navbar() {
     }
   };
 
+  // Close the mobile drawer when the route changes, on Escape, or when resized to desktop width.
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname, template]);
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileMenuOpen(false);
+    const onResize = () => window.innerWidth >= 1280 && setMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mobileMenuOpen]);
+
   const openAssistant = () => {
     window.dispatchEvent(new CustomEvent("open-portfolio-assistant"));
     setMobileMenuOpen(false);
@@ -133,10 +149,10 @@ export function Navbar() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight leading-none group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            <span className="whitespace-nowrap text-sm font-bold tracking-tight leading-none group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               Logesh T
             </span>
-            <span className="font-mono text-[11px] text-muted-foreground mt-0.5">
+            <span className="hidden min-[360px]:block whitespace-nowrap font-mono text-[11px] text-muted-foreground mt-0.5">
               Software Engineer L2
             </span>
           </div>
@@ -145,7 +161,7 @@ export function Navbar() {
         {/* Desktop Nav Items */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
         >
           {sectionNavItems
             ? sectionNavItems.map((item) => {
@@ -229,7 +245,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground lg:hidden hover:text-foreground"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground xl:hidden hover:text-foreground"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" />
@@ -242,8 +258,8 @@ export function Navbar() {
 
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-border bg-card px-4 py-4 lg:hidden animate-in slide-in-from-top-2 duration-150">
-          <nav className="flex flex-col space-y-1">
+        <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-border bg-card/95 backdrop-blur-md px-4 sm:px-6 py-4 shadow-xl animate-in slide-in-from-top-2 duration-150">
+          <nav aria-label="Mobile Navigation" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1">
             {sectionNavItems
               ? sectionNavItems.map((item) => (
                   <Link
@@ -251,7 +267,7 @@ export function Navbar() {
                     href={item.fallbackHref}
                     onClick={(e) => handleShowcaseNavClick(e, item.targetId)}
                     className={cn(
-                      "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                       activeSection === item.targetId
                         ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold"
                         : "text-foreground hover:bg-muted"
@@ -265,15 +281,21 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+                    aria-current={(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "page" : undefined}
+                    className={cn(
+                      "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                      (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
+                        ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold"
+                        : "text-foreground hover:bg-muted"
+                    )}
                   >
                     {item.label}
                   </Link>
                 ))}
           </nav>
           <div className="mt-4 pt-3 border-t border-border flex flex-col gap-2">
-            <span className="text-[11px] font-mono text-muted-foreground">Select Template Layout:</span>
-            <TemplateSwitcher variant="pill" className="w-full justify-between" />
+            <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">Choose a layout</span>
+            <TemplateSwitcher variant="grid" onSelected={() => setMobileMenuOpen(false)} />
           </div>
         </div>
       )}

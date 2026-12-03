@@ -200,7 +200,7 @@ export function BentoView({
               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all ml-auto"
             >
               <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Resume</span>
+              <span>Resume</span>
             </a>
             <a
               href="/documents/Logesh_T_CV.pdf"
@@ -208,7 +208,7 @@ export function BentoView({
               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
             >
               <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">CV</span>
+              <span>CV</span>
             </a>
           </div>
         </div>

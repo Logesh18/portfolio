@@ -231,12 +231,12 @@ export function AssistantWidget({ faqs }: AssistantWidgetProps) {
               setTimeout(() => inputRef.current?.focus(), 80);
             }}
             aria-label="Open Logesh's AI portfolio assistant"
-            className="group flex items-center gap-2 rounded-full border border-blue-500/40 bg-card/95 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-xl shadow-black/15 hover:border-blue-500 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="group flex items-center gap-2 rounded-full border border-blue-500/40 bg-card/95 backdrop-blur-md p-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-foreground shadow-xl shadow-black/15 hover:border-blue-500 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
               <Bot className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="pr-0.5">Ask AI</span>
+            <span className="hidden sm:inline pr-0.5">Ask AI</span>
           </button>
         ) : null}
       </div>
